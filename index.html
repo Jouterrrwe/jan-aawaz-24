@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSME News Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background:#f4f6f8; color:#333; padding-bottom:60px; }
+
+    header {
+      background:#0a3d62; color:#fff; padding:15px;
+      display:flex; justify-content:space-between; align-items:center;
+      position:sticky; top:0; z-index:100;
+    }
+
+    header h1 { font-size:20px; }
+    .menu-btn { font-size:24px; cursor:pointer; display:none; }
+
+    /* SLIDE NAV */
+    .sidebar-nav {
+      position:fixed; top:0; left:-250px; width:250px; height:100%;
+      background:#0a3d62; padding:20px; transition:0.3s; z-index:1000;
+    }
+    .sidebar-nav a { display:block; color:#fff; text-decoration:none; margin:15px 0; font-size:16px; }
+    .sidebar-nav.active { left:0; }
+
+    section { padding:25px 15px; max-width:1100px; margin:auto; }
+    section h2 { color:#0a3d62; margin-bottom:15px; }
+
+    /* NEWS */
+    .news-card {
+      background:#fff; padding:15px; margin-bottom:15px;
+      border-radius:6px; box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+    .news-card h3 { color:#0a3d62; margin-bottom:8px; }
+    .news-card span { font-size:12px; color:#777; }
+
+    /* VIDEOS */
+    .video-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:15px; }
+    iframe { width:100%; height:200px; border-radius:6px; }
+
+    /* CONTACT */
+    .contact-box {
+      background:#fff; padding:20px; border-radius:6px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+    .contact-box input, .contact-box textarea {
+      width:100%; padding:10px; margin-bottom:10px;
+    }
+
+    footer {
+      background:#0a3d62; color:#fff; text-align:center; padding:12px;
+      position:fixed; bottom:0; left:0; width:100%;
+    }
+
+    @media(max-width:768px){ .menu-btn{display:block;} }
+  </style>
+</head>
+<body>
+
+<div class="sidebar-nav" id="sidebarNav">
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#news" onclick="toggleMenu()">News</a>
+  <a href="#videos" onclick="toggleMenu()">Videos</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<header>
+  <h1>MSME News</h1>
+  <span class="menu-btn" onclick="toggleMenu()">☰</span>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <h2>Welcome to JAN AAWAZ 24</h2>
+  <p>This channel is dedicated to real news, real issues, and real voices.
+We cover breaking news, political updates, social issues, and trending topics with honesty and clarity. Our focus is on facts, public interest, and fearless reporting.
+No rumors. No paid narratives. Only truth.
+Subscribe and stay informed with news that matters.</p>
+</section>
+
+<!-- NEWS -->
+
+
+<!-- VIDEOS -->
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="contact-box">
+    <p><strong>Email:</strong>  janaawaz24news@gmail.com</p>
+    <p><strong>Phone:</strong> +91-8839142004</p>
+    <p><strong>youtube:</strong> <a href="https://youtube.com/@janaawaz24news?si=UnCCRUAU5dOz8Yse" onclick="toggleMenu()">jan aawaz 24</a> </p>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 JAN AAWAZ 24 | All Rights Reserved
+</footer>
+
+<script>
+  function toggleMenu(){ document.getElementById('sidebarNav').classList.toggle('active'); }
+
+  
+
+  const newsContainer = document.getElementById('newsContainer');
+  newsData.forEach(n=>{
+    const d=document.createElement('div'); d.className='news-card';
+    d.innerHTML=`<h3>${n.title}</h3><p>${n.desc}</p><span>${n.date}</span>`;
+    newsContainer.appendChild(d);
+  });
+</script>
+
+</body>
+</html>
